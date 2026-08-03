@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#6f4314" />
+    <meta name="description" content="Analiza de forma orientativa el color de una muestra de miel." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Color de Miel</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <div class="mark" aria-hidden="true">◈</div>
+        <div>
+          <p class="eyebrow">ANÁLISIS ORIENTATIVO</p>
+          <h1>Color de miel</h1>
+        </div>
+      </header>
+
+      <section class="intro" id="intro">
+        <h2>Fotografía una muestra</h2>
+        <p>Usa un recipiente transparente, fondo blanco y luz natural indirecta. Evita sombras y reflejos.</p>
+        <div class="actions">
+          <label class="button primary" for="cameraInput">Tomar foto</label>
+          <label class="button secondary" for="fileInput">Elegir imagen</label>
+        </div>
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+        <input id="fileInput" type="file" accept="image/*" hidden />
+      </section>
+
+      <section class="workspace hidden" id="workspace" aria-live="polite">
+        <div class="canvas-wrap">
+          <canvas id="photoCanvas" aria-label="Foto de la muestra; toca para mover el círculo de análisis"></canvas>
+          <p class="canvas-tip">Toca la miel para centrar la muestra</p>
+        </div>
+        <div class="sample-control">
+          <label for="sampleSize">Área de análisis <output id="sampleSizeValue">18%</output></label>
+          <input id="sampleSize" type="range" min="8" max="36" value="18" />
+        </div>
+        <article class="result-card" id="resultCard">
+          <div class="swatch" id="swatch" aria-label="Muestra de color"></div>
+          <div class="result-copy">
+            <p class="eyebrow">COLOR ESTIMADO</p>
+            <h2 id="colorName">—</h2>
+            <p id="colorDescription">Analizando muestra…</p>
+          </div>
+          <button class="copy" id="copyColor" type="button" title="Copiar color">Copiar</button>
+          <dl>
+            <div><dt>HEX</dt><dd id="hexValue">—</dd></div>
+            <div><dt>RGB</dt><dd id="rgbValue">—</dd></div>
+            <div><dt>Luminosidad</dt><dd id="lightValue">—</dd></div>
+          </dl>
+        </article>
+        <button class="button secondary reset" id="reset" type="button">Analizar otra foto</button>
+      </section>
+
+      <aside class="notice">
+        <strong>Importante:</strong> este resultado es una estimación visual, no una medición Pfund certificada. Para comparar lotes, toma las fotos con el mismo recipiente e iluminación.
+      </aside>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
